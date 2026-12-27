@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cupid's Draft</title>
+<meta name="claude:search" content="A dating message helper focused on openers and pickup lines. Pick a style, add what you noticed, and get lines as playing cards; paste a chat to get a score and three replies. Each girl has her own separate memory of how she talks. Rose and purple page with a live liquid background, a Cupid who shoots an arrow, and a heart that fills with the score. Also: rizz app, wingman, reply coach.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a0524">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<canvas id="fluid" aria-hidden="true" hidden></canvas><canvas id="petals" aria-hidden="true"></canvas>
+
+<header><h1>Cupid's Draft</h1>
+<nav id="nav" aria-label="Sections">
+<a href="#openers"><svg viewBox="0 0 24 24"><path d="M3 21 15 9M15 9l1-5 4-1-1 4-4 2ZM3 21l1-5M3 21l5-1"/></svg>Openers</a>
+<a href="#chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4Z"/><path d="M12 13c-5-3-2-6 0-4 2-2 5 1 0 4Z"/></svg>Chat score</a>
+<a href="#girls"><svg viewBox="0 0 24 24"><path d="M12 20C2 13 6 4 12 9c6-5 10 4 0 11Z"/></svg>Girls</a>
+</nav>
+<button id="openSet">Settings</button></header>
+
+<div class="who" id="who" role="group" aria-label="Who is this for?"></div>
+
+<div class="stage">
+<svg id="cupid" viewBox="0 0 300 268" role="img" aria-label="Cupid aiming his bow">
+<defs>
+<linearGradient id="skin" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#e2a079"/><stop offset="1" stop-color="#b96a55"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffb7d6"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#e79a4b"/></linearGradient>
+</defs>
+<g class="bob">
+<g class="wing far"><path d="M128 140C96 112 82 60 104 22c12 14 20 26 24 40 6-6 10-10 18-14 2 32 0 62-8 92Z" fill="#e58fc0"/></g>
+<path d="M104 178Q80 200 58 190Q44 184 32 168" fill="none" stroke="#a65a4b" stroke-width="27" stroke-linecap="round"/>
+<path d="M36 176Q22 172 24 156" fill="none" stroke="#a65a4b" stroke-width="17" stroke-linecap="round"/>
+<ellipse cx="134" cy="156" rx="46" ry="37" transform="rotate(-28 134 156)" fill="url(#skin)"/>
+<path d="M112 184Q96 216 74 214Q58 212 44 200" fill="none" stroke="url(#skin)" stroke-width="30" stroke-linecap="round"/>
+<path d="M48 208Q32 206 32 190" fill="none" stroke="#c98367" stroke-width="19" stroke-linecap="round"/>
+<path d="M92 142Q88 176 116 206Q134 204 150 188Q122 172 112 134Q100 134 92 142Z" fill="#ff4f93"/>
+<path d="M112 134Q122 172 150 188l-7 7Q112 174 103 135Z" fill="#c92a78"/>
+<path class="sash" d="M96 152Q66 148 54 128Q50 152 66 162Q50 166 38 158Q52 184 98 176Z" fill="#ff7fb0"/>
+<path d="M150 136Q190 122 226 130" fill="none" stroke="#a65a4b" stroke-width="19" stroke-linecap="round"/>
+<g class="wing"><path d="M122 146C84 138 44 104 40 54c18 6 32 16 42 28 0-10 2-18 6-28 26 22 44 54 50 88Z" fill="url(#wing)"/><path d="M58 76c14 24 36 46 62 60M84 84c6 18 20 38 40 52" fill="none" stroke="#f28fbd" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="172" cy="88" r="39" fill="url(#skin)"/>
+<circle cx="194" cy="102" r="9" fill="#ff7a8c" opacity=".55"/>
+<path d="M186 86q8-7 15 0" fill="none" stroke="#3d1022" stroke-width="4" stroke-linecap="round"/>
+<path d="M183 73q9-6 18-1" fill="none" stroke="#5a1a35" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M187 109q9 7 17-2" fill="none" stroke="#7c2338" stroke-width="4" stroke-linecap="round"/>
+<path d="M209 90q8 5 1 10" fill="#d08a6c"/>
+<g fill="#5c1a3e"><circle cx="140" cy="76" r="17"/><circle cx="146" cy="56" r="17"/><circle cx="165" cy="45" r="17"/><circle cx="187" cy="49" r="14"/><circle cx="201" cy="60" r="8"/><circle cx="140" cy="97" r="13"/></g>
+<g fill="none" stroke="#93365f" stroke-width="3" stroke-linecap="round"><path d="M136 70q6-8 13-3M142 50q8-8 14-1M162 38q9-5 13 3M184 44q7-3 10 3"/></g>
+<path d="M154 94q-9-3-8 6t10 6" fill="#cf8a6a"/>
+<path id="string" fill="none" stroke="#ffe9f3" stroke-width="2"/>
+<g id="bolt"><path d="M0 0H92" stroke="#ffe0a6" stroke-width="5" stroke-linecap="round"/><path d="M0 0l-9-9h13l7 9-7 9h-13Z" fill="#ff8fb8"/><path d="M116 0C102 18 88 14 94 0C88-14 102-18 116 0Z" fill="#ff3f86"/></g>
+<path d="M218 48q12-2 10 11C262 82 262 178 228 201q2 13-10 11" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+<path id="armBack" fill="none" stroke="url(#skin)" stroke-width="20" stroke-linecap="round"/>
+<circle id="handBack" cy="131" r="12" fill="#d08e6e"/><circle cx="244" cy="130" r="12" fill="#b96a55"/>
+</g></svg>
+<div class="now"><h2 id="nowName">Someone new</h2><p id="nowLine"></p></div>
+<canvas id="heart" role="img" aria-label="No chat score yet"></canvas>
+</div>
+
+<main>
+<section id="v-openers" class="view">
+<form class="panel" id="fOpen">
+<div><label for="about">What do you know about her?</label><textarea id="about" rows="3" placeholder="Her bio, her last story, what she was reading, where you saw her"></textarea>
+<div class="shots" data-shots="openers"></div></div>
+<div><span class="lab">Style</span><div class="chips" id="styles"></div></div>
+<div class="two"><div><label for="place">Where</label><select id="place"><option>Instagram DM</option><option>Dating app</option><option>WhatsApp</option><option>In person</option></select></div>
+<div><label for="bold">How bold: <span id="boldT">Flirty</span></label><input type="range" id="bold" min="1" max="3" value="2"></div></div>
+<button class="main" id="goOpen">Write lines for her</button>
+<p class="hint" id="aiNote"></p>
+</form>
+<div class="deckbar"><h3 id="deckT">From the built-in deck</h3><button id="shuffle">Shuffle</button></div>
+<div class="cards" id="cards"></div>
+</section>
+
+<section id="v-chat" class="view" hidden>
+<div class="panel">
+<div><label for="chat">The chat</label><textarea id="chat" rows="9" placeholder="Paste messages like&#10;Her: reached home&#10;Me: finally, how was it?"></textarea>
+<div class="shots" data-shots="chat"></div></div>
+<div class="row"><button type="button" id="importB">Import WhatsApp export</button><button type="button" id="exampleB">Try an example</button><button type="button" id="clearB">Clear</button><input type="file" id="importF" accept=".txt,text/plain" hidden></div>
+<div id="mePick" hidden><label for="me">Which one is you?</label><select id="me"></select></div>
+<div id="mismatch" class="warn" hidden></div>
+<div class="two"><button class="main" type="button" id="goScore">Score this chat</button><button class="main alt" type="button" id="goReply">What do I say next?</button></div>
+<div><span class="lab">For the reply, I want to</span><div class="chips" id="goals"></div></div>
+<div><label for="want">What you actually mean <span class="hint">(optional)</span></label><input id="want" placeholder="I like her and want to see her this week" autocomplete="off"></div>
+<p class="hint" id="chatNote"></p>
+</div>
+<div id="chatOut"></div>
+</section>
+
+<section id="v-girls" class="view" hidden><div id="girlsOut"></div></section>
+</main>
+
+<div id="toast" role="status"></div>
+<svg id="fly" viewBox="-10 -20 104 40" aria-hidden="true"><path d="M0 0H66" stroke="#ffe0a6" stroke-width="5" stroke-linecap="round"/><path d="M0 0l-9-9h13l7 9-7 9h-13Z" fill="#ff8fb8"/><path d="M90 0C76 18 62 14 68 0C62-14 76-18 90 0Z" fill="#ff3f86"/></svg>
+<canvas id="bursts" aria-hidden="true"></canvas>
+
+<dialog id="dGirl" aria-labelledby="gT"><form id="fGirl"><h2 id="gT">Add a girl</h2>
+<div class="two"><div><label for="gName">Name or nickname</label><input id="gName" required maxlength="40" autocomplete="off"></div>
+<div><label for="gStage">Where things are</label><select id="gStage"><option>Just noticed her</option><option>Started talking</option><option>Talking a lot</option><option>Been on dates</option><option>Together</option></select></div></div>
+<div><label for="gHow">How you know her</label><input id="gHow" maxlength="120" placeholder="Same gym, mornings" autocomplete="off"></div>
+<div><label for="gNotes">Worth remembering</label><textarea id="gNotes" rows="4" placeholder="Loves old Ilaiyaraaja songs. Exams until Friday."></textarea></div>
+<div class="row"><button class="main">Save</button><button type="button" data-close>Cancel</button><button type="button" id="gDel">Delete her memory</button></div></form></dialog>
+
+<dialog id="dSet" aria-labelledby="sT"><form id="fSet"><h2 id="sT">Settings</h2>
+<div id="aiBox"><h3>AI connection</h3>
+<div><label for="sMode">Use</label><select id="sMode"><option value="gemini">Google Gemini key</option><option value="anthropic">Claude API key</option><option value="server">My own server</option></select></div>
+<div data-m="gemini"><label for="sGK">Gemini API key</label><input id="sGK" type="password" autocomplete="off"><p class="hint">Get one at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. There's a free tier, but Google uses free-tier content to improve its products, so think twice before sending someone's private chat through it.</p><label for="sGM">Model</label><input id="sGM" autocomplete="off"></div>
+<div data-m="anthropic"><label for="sAK">Claude API key</label><input id="sAK" type="password" autocomplete="off"><p class="hint">Paid by use. Get one at <a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a> and set a spending limit.</p><label for="sAM">Model</label><select id="sAM"><option value="claude-sonnet-5-6">Claude Sonnet 5.6 (better lines)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (cheaper)</option></select></div>
+<div data-m="server"><label for="sSU">Server address</label><input id="sSU" type="url" placeholder="https://cupid.yourname.workers.dev" autocomplete="off"><label for="sSC">Access code</label><input id="sSC" type="password" autocomplete="off"></div>
+<label class="check"><input type="checkbox" id="sKeep"> Remember this on this device</label></div>
+<h3>How I text</h3>
+<div><label for="sLang">Language</label><select id="sLang"><option>Match the chat</option><option>English</option><option>Hinglish</option><option>Tenglish (Telugu in English letters)</option></select></div>
+<div><label for="sSamples">Messages you've really sent</label><textarea id="sSamples" rows="5" placeholder="One per line. Ten or more works best."></textarea></div>
+<div><label for="sRules">Habits, and things you'd never say</label><textarea id="sRules" rows="2" placeholder="All lowercase, never say 'babe'"></textarea></div>
+<h3>Effects</h3>
+<label class="check"><input type="checkbox" id="sFx"> Liquid background, petals and arrows</label>
+<div class="row"><button class="main">Save</button><button type="button" data-close>Cancel</button></div>
+<h3>Your data</h3>
+<p class="hint">Everything lives in this browser only. A backup moves it to another device. It holds your notes, never your AI key.</p>
+<div class="row"><button type="button" id="bOut">Download backup</button><button type="button" id="bIn">Restore backup</button><button type="button" id="wipe">Delete everything</button><input type="file" id="bF" accept=".json,application/json" hidden></div>
+</form></dialog>
+
+<script src="js/fluid.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/app.js"></script>
+</body></html>
